@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>AsanaVed</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Poppins&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+                url("{{ url_for('static', filename='5.jpg') }}") center/cover no-repeat fixed;
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #ffffff;
+        }
+
+        h1 {
+            font-family: 'Georgia', serif;
+            font-size: 4rem;
+            color: #ffffff;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            text-align: center;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .form-box {
+            background: transparent;
+            border-radius: 18px;
+            box-shadow: none;
+            padding: 40px 30px;
+            max-width: 520px;
+            width: 100%;
+            text-align: center;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        label {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #ffffff;
+            display: block;
+            font-weight: 600;
+        }
+
+        .select2-container--default .select2-selection--multiple {
+            border: 2px solid #ffffff;
+            border-radius: 15px;
+            padding: 12px;
+            min-height: 50px;
+            background: transparent;
+            box-shadow: none;
+        }
+
+        .select2-container--default .select2-selection--multiple:focus {
+            border-color: transparent;
+            box-shadow: none;
+        }
+
+        .select2-container--default .select2-selection__choice {
+            background: linear-gradient(135deg, #5bb974, #4a9e63);
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            padding: 5px 12px;
+            margin: 3px;
+            box-shadow: 0 2px 8px rgba(91, 185, 116, 0.3);
+        }
+
+        .select2-container--default .select2-search--inline .select2-search__field {
+            color: #000000;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .select2-container--default .select2-search--inline .select2-search__field::placeholder {
+            color: #ffffff;
+            opacity: 0.8;
+        }
+
+        .select2-container--default .select2-results__option {
+            color: #000000;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+
+        .select2-container--default .select2-results__option--highlighted[aria-selected] {
+            background: #e6e6e6;
+            color: #000000;
+        }
+
+        /* Make dropdown list background transparent */
+        .select2-container--default .select2-results {
+            background: #ffffff;
+        }
+
+        /* Custom Scrollbar Styles for Select2 Dropdown */
+        .select2-results__options {
+            /* Firefox */
+            scrollbar-width: thin;
+            scrollbar-color: transparent transparent ; /* Light gray thumb, transparent track */
+        }
+
+        .select2-results__options::-webkit-scrollbar {
+            width: 8px; /* Scrollbar width */
+        }
+
+        .select2-results__options::-webkit-scrollbar-track {
+            background: transparent ; /* Transparent background for the track */
+        }
+
+        .select2-results__options::-webkit-scrollbar-thumb {
+            background:transparent; /* Light gray thumb */
+            border-radius: 10px; /* Rounded corners for the thumb */
+        }
+
+        .select2-results__options::-webkit-scrollbar-thumb:hover {
+            background: transparent; /* Slightly darker gray on hover */
+        }
+
+        button {
+            margin-top: 25px;
+            background: #ffffff;
+            color: #000000;
+            font-size: 1.2rem;
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            background: #e6e6e6;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+                letter-spacing: 2px;
+            }
+
+            .form-box {
+                padding: 30px 20px;
+                margin: 0 10px;
+            }
+
+            button {
+                padding: 12px 25px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>DivineAsanas</h1>
+    <div class="form-box">
+        <form method="post">
+            <label for="asanas">Start typing to select Asanas:</label>
+            <select name="asanas" id="asanas" multiple="multiple" style="width: 100%;">
+                <option value="Surya Namaskar">Surya Namaskar</option>
+                <option value="Chandrabhedana pranayam">Chandrabhedana Pranayam</option>
+                <option value="Bhastrika pranayama">Bhastrika pranayama (Bellows Breath)</option>
+                <option value="Kapalbhati pranayama">Kapalbhati pranayama (Skull Shining Breath)</option>
+                <option value="Bahya pranayama">Bahya pranayama (External Breath)</option>
+                <option value="Anulom Vilom pranayama">Anulom Vilom pranayama (Alternate Nostril Breathing)</option>
+                <option value="Bhramari pranayama">Bhramari pranayama (Humming Bee Breath)</option>
+                <option value="Udgeeth pranayama">Udgeeth pranayama</option>
+                <option value="Sheetli pranayama">Sheetli pranayama (Cooling breaths)</option>
+                <option value="Sitkari pranayama">Sitkari pranayama (Cooling breaths)</option>
+                <option value="Ujjayi pranayama">Ujjayi pranayama</option>
+                <option value="Suryabhedana pranayama">Suryabhedana pranayama</option>
+                <option value="Abdominal breathing">Abdominal breathing</option>
+                <option value="Diaphragmatic breathing">Diaphragmatic breathing</option>
+                <option value="Thoracic breathing">Thoracic breathing</option>
+                <option value="Clavicular breathing">Clavicular breathing</option>
+                <option value="Yogic breathing">Yogic breathing</option>
+                <option value="Adho Mukha Svanasana">Adho Mukha Svanasana (Downward Dog)</option>
+                <option value="Agnisar Kriya">Agnisar Kriya</option>
+                <option value="Ananda Balasana">Ananda Balasana (Happy Baby Pose)</option>
+                <option value="Ardha Matsyendrasana">Ardha Matsyendrasana (Half Lord of the Fishes)</option>
+                <option value="Baddha Konasana">Baddha Konasana (Butterfly Pose)</option>
+                <option value="Balasana">Balasana (Child’s Pose)</option>
+                <option value="Bakasana">Bakasana (Crow Pose)</option>
+                <option value="Bhujangasana">Bhujangasana (Cobra Pose)</option>
+                <option value="Bitilasana">Bitilasana (Cow Pose)</option>
+                <option value="Chakrasana">Chakrasana (Wheel Pose)</option>
+                <option value="Chaturanga Dandasana">Chaturanga Dandasana (Four-Limbed Staff)</option>
+                <option value="Dhanurasana">Dhanurasana (Bow Pose)</option>
+                <option value="Gomukhasana">Gomukhasana (Cow Face Pose)</option>
+                <option value="Halasana">Halasana (Plow Pose)</option>
+                <option value="Kakasana">Kakasana (Crane Pose)</option>
+                <option value="Karnapidasana">Karnapidasana (Ear Pressure Pose)</option>
+                <option value="Malasana">Malasana (Garland Pose)</option>
+                <option value="Mandukasana">Mandukasana (Frog Pose)</option>
+                <option value="Marjaryasana">Marjaryasana (Cat Pose)</option>
+                <option value="Matsyasana">Matsyasana (Fish Pose)</option>
+                <option value="Mayurasana">Mayurasana (Peacock Pose)</option>
+                <option value="Natarajasana">Natarajasana (Dancer Pose)</option>
+                <option value="Padmasana">Padmasana (Lotus Pose)</option>
+                <option value="Parighasana">Parighasana (Gate Pose)</option>
+                <option value="Parivrtta Trikonasana">Parivrtta Trikonasana (Revolved Triangle)</option>
+                <option value="Parsvottanasana">Parsvottanasana (Pyramid Pose)</option>
+                <option value="Paschimottanasana">Paschimottanasana (Seated Forward Bend)</option>
+                <option value="Pavanamuktasana">Pavanamuktasana (Wind-Relieving Pose)</option>
+                <option value="Prasarita Padottanasana">Prasarita Padottanasana (Wide-Leg Forward Fold)</option>
+                <option value="Salabhasana">Salabhasana (Locust Pose)</option>
+                <option value="Sarvangasana">Sarvangasana (Shoulder Stand)</option>
+                <option value="Setu Bandhasana">Setu Bandhasana (Bridge Pose)</option>
+                <option value="Shavasana">Shavasana (Corpse Pose)</option>
+                <option value="Siddhasana">Siddhasana (Perfect Pose)</option>
+                <option value="Simhasana">Simhasana (Lion Pose)</option>
+                <option value="Supta Baddha Konasana">Supta Baddha Konasana (Reclined Bound Angle)</option>
+                <option value="Tadasana">Tadasana (Mountain Pose)</option>
+                <option value="Tittibhasana">Tittibhasana (Firefly Pose)</option>
+                <option value="Trikonasana">Trikonasana (Triangle Pose)</option>
+                <option value="Urdhva Dhanurasana">Urdhva Dhanurasana (Wheel Pose)</option>
+                <option value="Ustrasana">Ustrasana (Camel Pose)</option>
+                <option value="Utthita Parsvakonasana">Utthita Parsvakonasana (Extended Side Angle)</option>
+                <option value="Utkatasana">Utkatasana (Chair Pose)</option>
+                <option value="Vajrasana">Vajrasana (Thunderbolt Pose)</option>
+                <option value="Viparita Karani">Viparita Karani (Legs-Up-the-Wall Pose)</option>
+                <option value="Virabhadrasana I">Virabhadrasana I (Warrior I)</option>
+                <option value="Virabhadrasana II">Virabhadrasana II (Warrior II)</option>
+                <option value="Virabhadrasana III">Virabhadrasana III (Warrior III)</option>
+                <option value="Vrikshasana">Vrikshasana (Tree Pose)</option>
+            </select>
+            <button type="submit">🧘 Explore Asana</button>
+        </form>
+    </div>
+
+    <!-- jQuery and Select2 -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#asanas').select2({
+                placeholder: "Type to search Asanas...",
+                allowClear: true,
+                minimumResultsForSearch: 0
+            });
+        });
+    </script>
+</body>
+</html>
